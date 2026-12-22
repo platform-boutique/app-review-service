@@ -29,8 +29,9 @@ Measured: with OTLP and Pyroscope pointed at a listener that never answers (and 
 |---|---|
 | Postgres down at start | server listens, health `NOT_SERVING`, migration and seed retried every 2 s |
 | Postgres goes away while running | health `NOT_SERVING` within about 5 s, handlers answer `UNAVAILABLE`, `SERVING` again after it returns |
-| Handler panic | turned into `INTERNAL` by a recovery interceptor; the process keeps running |
-| Collector unreachable | telemetry export fails in the background (bounded queues, spans and logs are dropped); start-up does not depend on it; the flush on SIGTERM is cut off after 4 s |
+| Handler panic | turned into `INTERNAL` by a recovery interceptor and logged with `stack`; the process keeps running |
+| Panic in `main` or in a goroutine of the service | one JSON line (`panic`, `error`, `stack`), exit code 2, no runtime dump |
+| Collector unreachable | telemetry export fails in the background (bounded queues, spans and logs are dropped), `opentelemetry error` warnings (one per kind and minute); start-up does not depend on it; the flush on SIGTERM is cut off after 4 s |
 
 ## Runbook
 
