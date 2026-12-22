@@ -15,4 +15,4 @@ A gRPC service that stores product reviews and star ratings for the Everly shop.
 | Called by | frontend |
 | Status | shared CI pipeline with Publish; Helm chart in platform-demo-helm; not deployed in any environment yet |
 
-Pages: [architecture](architecture.md), [API](api.md), [configuration](configuration.md), [observability](observability.md), [operations](operations.md), [development](development.md), [decisions](adr/0001-one-postgres-per-service.md), [proto package exception](adr/0004-proto-package-stays-hipstershop.md).
+Pages: [architecture](architecture.md), [API](api.md), [configuration](configuration.md), [observability](observability.md), [operations](operations.md), [development](development.md), [decisions](adr/0001-one-postgres-per-service.md), [proto package exception](adr/0004-proto-package-stays-hipstershop.md) (the latest: [logs from stdout](adr/0005-logs-from-stdout.md)).
