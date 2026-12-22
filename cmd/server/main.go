@@ -129,10 +129,14 @@ func run(port, dsn string) error {
 	defer stop()
 
 	// --- Database: migrate + seed (retrying until the DB is reachable), then watch it ---
-	go watchDatabase(ctx, pool, store, svc, healthSrv, seed)
+	go func() {
+		defer obs.LogPanic(log)
+		watchDatabase(ctx, pool, store, svc, healthSrv, seed)
+	}()
 
 	serveErr := make(chan error, 1)
 	go func() {
+		defer obs.LogPanic(log)
 		log.Infof("starting grpc server on %s", listener.Addr().String())
 		serveErr <- srv.Serve(listener)
 	}()
